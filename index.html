@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My 3D Aquarium</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>My 3D Aquarium</h1>
+      <p>Build a colourful underwater world.</p>
+    </div>
+    <div class="status"><span class="dot"></span> Aquarium running</div>
+  </header>
+
+  <main>
+    <section class="tank-wrap">
+      <div class="tank-heading">
+        <h2>Your aquarium</h2>
+        <span id="creature-count">0 creatures</span>
+      </div>
+      <div id="tank" aria-label="Interactive 3D aquarium"></div>
+      <div class="tank-hint">Drag to look around · Scroll to zoom</div>
+    </section>
+
+    <aside class="controls">
+      <section class="panel">
+        <h2>Add a creature</h2>
+        <div class="creature-grid">
+          <button class="creature" data-kind="fish"><span>🐠</span>Fish</button>
+          <button class="creature" data-kind="shark"><span>🦈</span>Shark</button>
+          <button class="creature" data-kind="octopus"><span>🐙</span>Octopus</button>
+          <button class="creature" data-kind="squid"><span>🦑</span>Squid</button>
+          <button class="creature" data-kind="turtle"><span>🐢</span>Turtle</button>
+          <button class="creature" data-kind="jellyfish"><span>🪼</span>Jellyfish</button>
+          <button class="creature" data-kind="ray"><span>〰️</span>Stingray</button>
+          <button class="creature" data-kind="seahorse"><span>🐴</span>Seahorse</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Colour palette</h2>
+        <p class="sub">Choose a colour, then add a creature.</p>
+        <div class="palette" id="palette">
+          <button class="swatch selected" data-colour="#ff8a35" style="--swatch:#ff8a35" aria-label="Orange"></button>
+          <button class="swatch" data-colour="#39c5ff" style="--swatch:#39c5ff" aria-label="Blue"></button>
+          <button class="swatch" data-colour="#9b7bff" style="--swatch:#9b7bff" aria-label="Purple"></button>
+          <button class="swatch" data-colour="#ff5d9e" style="--swatch:#ff5d9e" aria-label="Pink"></button>
+          <button class="swatch" data-colour="#57df9a" style="--swatch:#57df9a" aria-label="Green"></button>
+          <button class="swatch" data-colour="#ffe16a" style="--swatch:#ffe16a" aria-label="Yellow"></button>
+          <button class="swatch" data-colour="#f2f5ff" style="--swatch:#f2f5ff" aria-label="White"></button>
+          <button class="swatch" data-colour="#414b6b" style="--swatch:#414b6b" aria-label="Slate"></button>
+        </div>
+        <label class="custom-colour">Custom colour <input id="custom-colour" type="color" value="#ff8a35"></label>
+      </section>
+
+      <section class="panel">
+        <h2>Tank tools</h2>
+        <div class="tool-row">
+          <button id="feed" class="secondary">🍤 Feed fish</button>
+          <button id="bubbles" class="secondary">🫧 Bubbles: ON</button>
+        </div>
+        <div class="tool-row">
+          <button id="remove" class="secondary">Remove last</button>
+          <button id="clear" class="danger">Clear tank</button>
+        </div>
+        <p id="message" class="message">Pick a creature to get started!</p>
+      </section>
+    </aside>
+  </main>
+  <footer>Made for curious aquarium designers · Your tank is saved while this page stays open.</footer>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
